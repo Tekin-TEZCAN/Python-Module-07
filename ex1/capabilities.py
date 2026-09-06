@@ -1,10 +1,10 @@
 from abc import ABC, abstractmethod
-from ..ex0.creaturefactory import Creature, CreatureFactory
+from ex0 import Creature, CreatureFactory
 
 
 class HealCapability(ABC):
     @abstractmethod
-    def heal(self, target) -> str:
+    def heal(self) -> str:
         pass
 
 
@@ -24,22 +24,23 @@ class TransformCapability(ABC):
 class Sproutling(Creature, HealCapability):
     def __init__(self) -> None:
         Creature.__init__(self, "Sproutling", "Grass")
+        HealCapability.__init__(self)
 
     def attack(self) -> str:
         return f"{self.name} uses Vine Whip!"
 
-    def heal(self, target) -> str:
+    def heal(self) -> str:
         return f"{self.name} heals itself for a small amount"
 
 
-class Blomelle(Creature, HealCapability):
+class Bloomelle(Creature, HealCapability):
     def __init__(self) -> None:
-        Creature.__init__(self, "Blomelle", "Grass/Fairy")
+        Creature.__init__(self, "Bloomelle", "Grass/Fairy")
 
     def attack(self) -> str:
         return f"{self.name} uses Petal Dance!"
 
-    def heal(self, target) -> str:
+    def heal(self) -> str:
         return f"{self.name} heals itself and others for a large amount"
 
 
@@ -55,7 +56,7 @@ class Shiftling(Creature, TransformCapability):
 
     def transform(self) -> str:
         self.is_transformed = True
-        return f"{self.name} shifts into sharper form"
+        return f"{self.name} shifts into sharper form!"
 
     def revert(self) -> str:
         self.is_transformed = False
@@ -82,5 +83,16 @@ class Morphagon(Creature, TransformCapability):
 
 
 class HealingCreatureFactory(CreatureFactory):
-    def __init__(self) -> None:
-        super().__init__()
+    def create_base(self) -> Creature:
+        return Sproutling()
+
+    def create_evolved(self) -> Creature:
+        return Bloomelle()
+
+
+class TransformCreatureFactory(CreatureFactory):
+    def create_base(self) -> Creature:
+        return Shiftling()
+
+    def create_evolved(self) -> Creature:
+        return Morphagon()
