@@ -1,3 +1,15 @@
+# *************************************************************************** #
+#                                                                             #
+#                                                         :::      ::::::::   #
+#   tournaments.py                                      :+:      :+:    :+:   #
+#                                                     +:+ +:+         +:+     #
+#   By: ttezcan <ttezcan@student.42istanbul.com.tr> +#+  +:+       +#+        #
+#                                                 +#+#+#+#+#+   +#+           #
+#   Created: 2026/09/19 13:51:22 by ttezcan            #+#    #+#             #
+#   Updated: 2026/09/19 13:52:06 by ttezcan           ###   ########.fr       #
+#                                                                             #
+# *************************************************************************** #
+
 from ex2 import BattleStrategy, NormalStrategy, AggressiveStrategy
 from ex2 import DefensiveStrategy, InvalidStrategyError
 from ex1 import TransformCreatureFactory, HealingCreatureFactory
